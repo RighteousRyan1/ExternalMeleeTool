@@ -104,7 +104,7 @@ public unsafe class Dolphinterop {
         fd.FighterPtr = ptr;
 
         fd.AnimState = (FtAnimState)ReadS32(fd.FighterPtr + 0x10);
-        fd.ActionId = ReadS32(fd.FighterPtr + 0x14);
+        fd.ActionId = ReadS32(fd.FighterPtr + 0x10); // this was 0x14 for the longest time... wtf.
 
         fd.CharKind = (FtKind)ReadS32(fd.FighterPtr + 0x4);
 

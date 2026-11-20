@@ -25,15 +25,14 @@ public struct StageData {
     public uint[] LineFlags;
 
     /// <summary>
-    /// Whether the engine currently treats this line as collidable: its joint is in the active list
-    /// (Enabled) and isn't hidden, and the line isn't a pruned empty one.
+    /// Whether the engine currently treats this line as collidable.
     /// </summary>
     public readonly bool IsLineActive(int lineIndex) {
         if (LineFlags == null || (uint) lineIndex >= (uint) LineFlags.Length) return true;
         return CollLineFlags.IsActive(LineFlags[lineIndex]);
     }
 
-    /// <summary>One line per collision joint: flags and how many of its lines are active. For debugging.</summary>
+    /// <summary>One line per collision joint. For debugging.</summary>
     public readonly string[] DescribeJoints() {
         var jointArr = Dolphinterop.ReadPtr(MeleePointers.MAP_COLL_JOINT_HEAD);
         int count = Math.Min(Collision.coll_group_count, 200);
@@ -43,7 +42,6 @@ public struct StageData {
             var j = Dolphinterop.Read<CollJoint>(jointArr + (i * 0x34));
             var g = CollGroups[i];
 
-            // (a local function can't capture `this` inside a struct, so use a plain loop)
             int total = 0, active = 0;
             (int Start, int Count)[] ranges = [
                 (g.floor_start, g.floor_count),
@@ -84,6 +82,25 @@ public struct StageData {
             Left = CameraInfo.CamBounds.Left + CameraInfo.OffsetX,
             Right = CameraInfo.CamBounds.Right + CameraInfo.OffsetX
         };
+    }
+
+    /// <summary>
+    /// Gets collidable stage lines only.
+    /// </summary>
+    /// <returns></returns>
+    public readonly List<(Vector2 Start, Vector2 End, MapLine Line)> GetActiveStageLines() {
+        var result = new List<(Vector2, Vector2, MapLine)>();
+        if (MapLines == null || Vertices == null) return result;
+
+        for (int i = 0; i < MapLines.Length; i++) {
+            if (!IsLineActive(i)) continue;
+
+            var line = MapLines[i];
+            if (line.StartIdx >= Vertices.Length || line.EndIdx >= Vertices.Length) continue;
+
+            result.Add((Vertices[line.StartIdx], Vertices[line.EndIdx], line));
+        }
+        return result;
     }
 
     // move back to this later
