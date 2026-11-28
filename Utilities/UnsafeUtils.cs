@@ -25,5 +25,19 @@ public static class UnsafeUtils {
         return Encoding.UTF8.GetString(bytes[..length]);
     }
 
+    // temporary...
+    public static unsafe string ConnectCodeToStr(byte* chars, int len = 10) {
+        var bytes = new ReadOnlySpan<byte>(chars, len);
+        var sb = new StringBuilder();
+        for (int i = 0; i < bytes.Length && bytes[i] != 0; i++) {
+            if (bytes[i] == 0x81 && i + 1 < bytes.Length && bytes[i + 1] == 0x94) {
+                sb.Append('#');
+                i++;
+            }
+            else sb.Append((char)bytes[i]);
+        }
+        return sb.ToString();
+    }
+
     public delegate void RefAction<T>(ref T param);
 }

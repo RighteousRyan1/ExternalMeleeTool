@@ -56,6 +56,8 @@ public unsafe class Dolphinterop {
             // linux builds are called dolphin-emu
             _process ??= Process.GetProcessesByName("dolphin-emu").FirstOrDefault();
 
+            _process ??= Process.GetProcessesByName("AppRun.wrapped").FirstOrDefault(p => IsSlippiAppImage(p.Id));
+
             if (_process == null) return false;
 
             Handle = SysLib.OpenProcess(_process);
@@ -70,6 +72,14 @@ public unsafe class Dolphinterop {
         }
 
         return MeleeRAM != 0;
+    }
+    // some bullshit claude suggested (i hate linux)
+    static bool IsSlippiAppImage(int pid) {
+        try {
+            return File.ReadAllText($"/proc/{pid}/cmdline").Contains(".mount_Slippi");
+        } catch {
+            return false;
+        }
     }
     // high-level
     /// <summary>

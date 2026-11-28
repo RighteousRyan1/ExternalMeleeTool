@@ -121,24 +121,24 @@ public unsafe struct SlippiOnlineData {
 
         data.PlayerData[0] = new() {
             Name = UnsafeUtils.CharptrToStr(msrb.p1_name - offset),
-            ConnectCode = UnsafeUtils.CharptrToStr(msrb.p1_connect_code - offset),
+            ConnectCode = UnsafeUtils.ConnectCodeToStr(msrb.p1_connect_code - offset),
             UID = UnsafeUtils.CharptrToStr(msrb.p1_uid - offset),
             Rank = msrb.p1_rank
         };
         data.PlayerData[1] = new() {
             Name = UnsafeUtils.CharptrToStr(msrb.p2_name - offset),
-            ConnectCode = UnsafeUtils.CharptrToStr(msrb.p2_connect_code - offset),
+            ConnectCode = UnsafeUtils.ConnectCodeToStr(msrb.p2_connect_code - offset),
             UID = UnsafeUtils.CharptrToStr(msrb.p2_uid - offset),
             Rank = msrb.p2_rank
         };
         data.PlayerData[2] = new() {
             Name = UnsafeUtils.CharptrToStr(msrb.p3_name - offset),
-            ConnectCode = UnsafeUtils.CharptrToStr(msrb.p3_connect_code - offset),
+            ConnectCode = UnsafeUtils.ConnectCodeToStr(msrb.p3_connect_code - offset),
             UID = UnsafeUtils.CharptrToStr(msrb.p3_uid - offset),
         };
         data.PlayerData[3] = new() {
             Name = UnsafeUtils.CharptrToStr(msrb.p4_name - offset),
-            ConnectCode = UnsafeUtils.CharptrToStr(msrb.p4_connect_code - offset),
+            ConnectCode = UnsafeUtils.ConnectCodeToStr(msrb.p4_connect_code - offset),
             UID = UnsafeUtils.CharptrToStr(msrb.p4_uid - offset),
         };
         return data;
